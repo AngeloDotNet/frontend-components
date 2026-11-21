@@ -27,9 +27,11 @@
 
 ## Fase 7: note e limiti
 - `npm audit`: dopo l'aggiunta di `@changesets/cli` le vulnerabilità moderate sono 30 (prima 1). Tutte nella catena di sviluppo (Angular CLI, ESLint, webpack-dev-server, strumenti npm). Il pacchetto pubblicato ha solo peer dependency. `npm audit --audit-level=high` passa. Il fix proposto da npm è `--force` con salti di major: non applicato. La CI non esegue `npm audit`: va deciso se aggiungerlo come controllo.
-- La PR "Version Packages" creata con il `GITHUB_TOKEN` non fa partire la CI (limite di GitHub). Per farla partire serve un token dedicato o un passo manuale.
-- I workflow `ci.yml`, `release.yml` e `publish.yml` non sono ancora stati eseguiti su GitHub: la verifica reale arriva con la prima PR e il primo tag.
-- `RIPARTENZA.md` è indietro (dice che la Fase 5 è la prossima): va aggiornato o rimosso.
+- La PR "Version Packages" creata con il `GITHUB_TOKEN` non fa partire la CI (limite di GitHub). Non ancora verificato su GitHub (nessun changeset dopo la 0.1.0): da verificare alla prima release con changeset.
+- Workflow verificati su GitHub: `ci.yml` (PR #2–#7 verdi), `release.yml` (job passato su push a `develop`, nessuna PR creata perché non c'erano changeset), `publish.yml` (tag `0.1.0` verde dopo la correzione).
+- Primo `publish.yml` fallito con `prepublishOnly` ("compiled in full compilation mode"): causa `compilationMode` non impostato in `projects/ui/tsconfig.lib.json`. Corretto. Lezione: verificare `dist/ui/package.json` prima del primo publish.
+- Formato dei tag: da `vX.Y.Z` a `X.Y.Z` (PR #4). Il tag `0.1.0` iniziale è stato spostato dopo il fallimento: nessuna versione pubblicata due volte.
+- Branch remoti di lavoro già mergiati (`feature/*`, `fix/*`): da cancellare a mano, il hook guard-commands blocca `git push --delete`. Il branch `dependabot/npm_and_yarn/...` ha la PR #1 aperta: da decidere.
 - Storybook su GitHub Pages: non fatto. Il repository è privato e Pages richiede un piano che lo consenta.
 
 ## Fase 6: note e limiti

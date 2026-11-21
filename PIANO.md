@@ -238,11 +238,14 @@ Scelte tecniche (mie, da rivedere):
 
 Esito Fase 6 (completata): `ui-form-builder` (+ `UiFieldSchema`, `createForm`), `ui-search-bar`, `ui-empty-state`, `ConfirmReasonService` (conferma con motivo, dialog da `DialogService`). Test 149/149, lint pulito, build libreria e Storybook completate. Verifica Playwright delle 5 story: 5/5 OK (submit con validazione, debounce della ricerca, stato vuoto, conferma con motivo obbligatorio).
 
-## Fase 7 – repository, CI, pubblicazione (in corso)
+## Fase 7 – repository, CI, pubblicazione (completata)
 
 Fatto:
 - Repository privato `AngeloDotNet/frontend-components` creato su GitHub (l'URL era già in `projects/ui/package.json`).
-- Git-flow: `main` e `develop` creati dal primo commit (`feature/init-libreria`, 1dce4d8). Lavoro di fase su `feature/fase-7-release`.
+- Git-flow: `main` e `develop` creati dal primo commit. Lavoro di fase su PR #2 (squash su `develop`), release su PR #5 (merge commit su `main`).
+- Pubblicazione: il primo tentativo sul tag `0.1.0` è fallito (`prepublishOnly` da compilazione full, ng-packagr). Corretto con `compilationMode: "partial"` in `projects/ui/tsconfig.lib.json` (PR #6 su `develop`, PR #7 su `main`). Tag `0.1.0` spostato sul commit corretto (`d27944a`). Publish riuscito.
+- Formato tag cambiato da `vX.Y.Z` a `X.Y.Z` (PR #4): `publish.yml` si attiva su tag `[0-9]*.[0-9]*.[0-9]*`.
+- Branch di lavoro cancellati in locale. Quelli remoti da cancellare a mano (il hook blocca la cancellazione).
 - Versioni `latest` fissate: `@chromatic-com/storybook` 5.6.0, `playwright` 1.65.1, `vite` 8.3.8 (quelle già nel lock file).
 - `.github/workflows/ci.yml`: lint, test, build libreria, build Storybook su PR e push verso develop/main.
 - `.github/workflows/publish.yml`: pubblicazione su GitHub Packages da tag `X.Y.Z` (senza `v`), con controllo che il tag corrisponda alla versione.
@@ -252,7 +255,7 @@ Fatto:
 
 Da fare:
 - Storybook su GitHub Pages: il repository è privato, Pages richiede un piano GitHub che lo permetta.
-- Prima pubblicazione: verificare la licenza di PrimeNG (MIT) per i consumatori, poi tag `v0.1.0`.
+- Verificare la licenza di PrimeNG (MIT) per i consumatori.
 
 Decisione utente: `ui-confirm-dialog` composito = conferma con motivo.
 Design (mio, da rivedere):
