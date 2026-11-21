@@ -1,59 +1,99 @@
-# FrontendComponents
+# @angelodotnet/ui
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Libreria Angular di componenti astratti e riutilizzabili, costruiti su PrimeNG. L'app consumatrice non importa PrimeNG direttamente: usa solo i componenti `ui-*` e i servizi della libreria.
 
-## Development server
+- Angular 21, standalone, signals, `OnPush`, senza NgModule
+- PrimeNG 21 (licenza MIT)
+- Selettori con prefisso `ui-`
+- Documentazione e stati visivi in Storybook
 
-To start a local development server, run:
+## Installazione
 
-```bash
-ng serve
+Il pacchetto è pubblicato su GitHub Packages. Nel progetto consumatore, crea un `.npmrc` che indirizza lo scope a GitHub Packages:
+
+```ini
+@angelodotnet:registry=https://npm.pkg.github.com
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Poi installa la libreria e le sue peer dependency:
 
 ```bash
-ng generate component component-name
+npm install @angelodotnet/ui primeng @primeuix/themes @angular/cdk
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Serve un token con permesso `read:packages` per l'installazione.
+
+## Uso
+
+Configura la libreria una sola volta in `app.config.ts`:
+
+```ts
+import { provideUi } from '@angelodotnet/ui';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideUi()]
+};
+```
+
+`provideUi()` configura il tema PrimeNG (Aura), le animazioni e i servizi di notifica, conferma e dialog.
+
+Esempio con un campo di testo e un pulsante:
+
+```ts
+import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { UiButton, UiInputText } from '@angelodotnet/ui';
+
+@Component({
+  imports: [ReactiveFormsModule, UiInputText, UiButton],
+  template: `
+    <ui-input-text label="Email" [formControl]="email" type="email" />
+    <ui-button label="Salva" (pressed)="save()" />
+  `
+})
+export class ExampleComponent {
+  readonly email = new FormControl('', { nonNullable: true });
+
+  save(): void {
+    console.log(this.email.value);
+  }
+}
+```
+
+## Componenti
+
+| Area | Componenti |
+| --- | --- |
+| Azioni | `ui-button` |
+| Form | `ui-form-field`, `ui-input-text`, `ui-textarea`, `ui-input-number`, `ui-password`, `ui-checkbox`, `ui-toggle-switch`, `ui-radio-group`, `ui-select`, `ui-multi-select`, `ui-datepicker`, `ui-autocomplete`, `ui-file-upload` |
+| Feedback | `ui-message`, `ui-skeleton`, `ui-progress-bar`, `ui-toaster` (con `NotificationService`), `ui-confirm-dialog` (con `ConfirmService`) |
+| Dati | `ui-table`, `ui-data-view`, `ui-tree`, `ui-paginator` |
+| Overlay | `ui-dialog`, `DialogService`, `ui-drawer` |
+| Navigazione | `ui-menu`, `ui-breadcrumb`, `ui-tabs`, `ui-stepper` |
+| Layout | `ui-card`, `ui-page-header`, `ui-app-shell` |
+| Composti | `ui-form-builder` (da schema tipizzato), `ui-search-bar`, `ui-empty-state`, `ConfirmReasonService` |
+
+Ogni componente ha la sua documentazione e le sue story in Storybook.
+
+## Sviluppo
+
+Requisiti: Node 24 e npm.
 
 ```bash
-ng generate --help
+npm ci
+npm run storybook        # documentazione su http://localhost:6006
+npx ng test ui --watch=false
+npx ng lint ui
+npx ng build ui          # output in dist/ui
+npm run build-storybook  # output in storybook-static
 ```
 
-## Building
+Il workspace contiene solo la libreria (`projects/ui`) e la sua configurazione Storybook. Non c'è un'app di esempio.
 
-To build the project run:
+## Pubblicazione
 
-```bash
-ng build
-```
+La pubblicazione avviene solo dal workflow `publish.yml`, quando si pusha un tag `v*`. Il tag deve corrispondere alla versione in `projects/ui/package.json`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Licenza
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT. Vedi `projects/ui/package.json`.
