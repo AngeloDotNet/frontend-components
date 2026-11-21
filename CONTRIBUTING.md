@@ -33,4 +33,4 @@ Ogni modifica che cambia la libreria va registrata con `npm run changeset` (tipo
 
 ## Pubblicazione
 
-Solo dal workflow `publish.yml`, quando si pusha un tag `v*`. Il tag deve corrispondere alla versione in `projects/ui/package.json`. Le versioni le alza la PR "Version Packages" aperta da `release.yml`.
+Solo dal workflow `publish.yml`, quando si pusha un tag `X.Y.Z` (senza `v`). Il tag deve corrispondere alla versione in `projects/ui/package.json`. Le versioni le alza la PR "Version Packages" aperta da `release.yml`.
