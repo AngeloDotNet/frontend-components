@@ -1,11 +1,11 @@
 name: Publish
 
-# Pubblica @angelodotnet/ui su GitHub Packages quando si pusha un tag v*.
+# Pubblica @angelodotnet/ui su GitHub Packages quando si pusha un tag X.Y.Z (senza v).
 # Il tag deve corrispondere alla versione in projects/ui/package.json.
 
 on:
   push:
-    tags: ['v*']
+    tags: ['[0-9]*.[0-9]*.[0-9]*']
 
 permissions:
   contents: read
@@ -31,7 +31,7 @@ jobs:
       - name: Verifica che il tag corrisponda alla versione
         run: |
           PKG_VERSION=$(node -p "require('./projects/ui/package.json').version")
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          TAG_VERSION="$GITHUB_REF_NAME"
           if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
             echo "Tag $GITHUB_REF_NAME non corrisponde alla versione $PKG_VERSION in projects/ui/package.json"
             exit 1

@@ -19,7 +19,7 @@ Libreria Angular di componenti astratti riutilizzabili sopra PrimeNG, con Storyb
 - Standalone, signals, `OnPush`, niente NgModule. Template in file `.html` separati.
 - Prefisso selettore `ui-`.
 - L'app consumatrice non importa PrimeNG direttamente: passa dai wrapper.
-- Pubblicazione solo da CI su tag `v*`.
+- Pubblicazione solo da CI su tag `X.Y.Z` (senza `v`).
 
 ## Stato
 
@@ -245,7 +245,7 @@ Fatto:
 - Git-flow: `main` e `develop` creati dal primo commit (`feature/init-libreria`, 1dce4d8). Lavoro di fase su `feature/fase-7-release`.
 - Versioni `latest` fissate: `@chromatic-com/storybook` 5.6.0, `playwright` 1.65.1, `vite` 8.3.8 (quelle già nel lock file).
 - `.github/workflows/ci.yml`: lint, test, build libreria, build Storybook su PR e push verso develop/main.
-- `.github/workflows/publish.yml`: pubblicazione su GitHub Packages da tag `v*`, con controllo che il tag corrisponda alla versione.
+- `.github/workflows/publish.yml`: pubblicazione su GitHub Packages da tag `X.Y.Z` (senza `v`), con controllo che il tag corrisponda alla versione.
 - `README.md` della libreria, `LICENSE` (MIT), `CONTRIBUTING.md`, `.gitattributes` (fine riga LF).
 
 - Changesets (scelta utente): `@changesets/cli` 3.0.3 fissato, `.changeset/config.json` (baseBranch develop), workspace `projects/ui` nel `package.json` radice, `release.yml` che apre la PR "Version Packages" su push a develop.

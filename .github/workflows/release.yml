@@ -1,7 +1,7 @@
 name: Release
 
 # Su push a develop: se ci sono changeset, apre o aggiorna la PR "Version Packages".
-# La pubblicazione NON avviene qui: si fa con il tag v* (vedi publish.yml).
+# La pubblicazione NON avviene qui: si fa con il tag X.Y.Z (vedi publish.yml).
 
 on:
   push:
