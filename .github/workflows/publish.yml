@@ -1,0 +1,47 @@
+name: Publish
+
+# Pubblica @angelodotnet/ui su GitHub Packages quando si pusha un tag v*.
+# Il tag deve corrispondere alla versione in projects/ui/package.json.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: Pubblica su GitHub Packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@angelodotnet'
+
+      - name: Installa dipendenze
+        run: npm ci
+
+      - name: Verifica che il tag corrisponda alla versione
+        run: |
+          PKG_VERSION=$(node -p "require('./projects/ui/package.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "Tag $GITHUB_REF_NAME non corrisponde alla versione $PKG_VERSION in projects/ui/package.json"
+            exit 1
+          fi
+
+      - name: Build della libreria
+        run: npx ng build ui
+
+      - name: Pubblica
+        working-directory: dist/ui
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
