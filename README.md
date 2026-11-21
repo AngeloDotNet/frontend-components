@@ -94,7 +94,7 @@ Il workspace contiene solo la libreria (`projects/ui`) e la sua configurazione S
 
 Ogni modifica alla libreria va registrata con un changeset (`npm run changeset`), committato insieme alla pull request. Il workflow `release.yml` su `develop` apre la PR "Version Packages", che alza la versione e scrive il changelog.
 
-La pubblicazione avviene solo dal workflow `publish.yml`, quando si pusha un tag `v*`. Il tag deve corrispondere alla versione in `projects/ui/package.json`.
+La pubblicazione avviene solo dal workflow `publish.yml`, quando si pusha un tag `X.Y.Z` (senza `v`). Il tag deve corrispondere alla versione in `projects/ui/package.json`.
 
 ## Licenza
 
