@@ -25,6 +25,13 @@
 - `ui-app-shell`: larghezza sidebar fissa (`16rem`) nel `.css`. Da rendere configurabile con una variabile CSS, da decidere con il tema.
 - Deroga: template inline nelle story demo e negli spec, come nelle fasi precedenti.
 
+## Fase 7: note e limiti
+- `npm audit`: dopo l'aggiunta di `@changesets/cli` le vulnerabilità moderate sono 30 (prima 1). Tutte nella catena di sviluppo (Angular CLI, ESLint, webpack-dev-server, strumenti npm). Il pacchetto pubblicato ha solo peer dependency. `npm audit --audit-level=high` passa. Il fix proposto da npm è `--force` con salti di major: non applicato. La CI non esegue `npm audit`: va deciso se aggiungerlo come controllo.
+- La PR "Version Packages" creata con il `GITHUB_TOKEN` non fa partire la CI (limite di GitHub). Per farla partire serve un token dedicato o un passo manuale.
+- I workflow `ci.yml`, `release.yml` e `publish.yml` non sono ancora stati eseguiti su GitHub: la verifica reale arriva con la prima PR e il primo tag.
+- `RIPARTENZA.md` è indietro (dice che la Fase 5 è la prossima): va aggiornato o rimosso.
+- Storybook su GitHub Pages: non fatto. Il repository è privato e Pages richiede un piano che lo consenta.
+
 ## Fase 6: note e limiti
 - `ui-form-builder` non supporta `ui-autocomplete` né `ui-file-upload`: richiedono callback o gestione file, fuori dallo schema.
 - `ui-form-builder`: cambiare `fields` ricrea il form e azzera i valori. Lo schema va tenuto stabile (computed o costante).

@@ -238,6 +238,22 @@ Scelte tecniche (mie, da rivedere):
 
 Esito Fase 6 (completata): `ui-form-builder` (+ `UiFieldSchema`, `createForm`), `ui-search-bar`, `ui-empty-state`, `ConfirmReasonService` (conferma con motivo, dialog da `DialogService`). Test 149/149, lint pulito, build libreria e Storybook completate. Verifica Playwright delle 5 story: 5/5 OK (submit con validazione, debounce della ricerca, stato vuoto, conferma con motivo obbligatorio).
 
+## Fase 7 – repository, CI, pubblicazione (in corso)
+
+Fatto:
+- Repository privato `AngeloDotNet/frontend-components` creato su GitHub (l'URL era già in `projects/ui/package.json`).
+- Git-flow: `main` e `develop` creati dal primo commit (`feature/init-libreria`, 1dce4d8). Lavoro di fase su `feature/fase-7-release`.
+- Versioni `latest` fissate: `@chromatic-com/storybook` 5.6.0, `playwright` 1.65.1, `vite` 8.3.8 (quelle già nel lock file).
+- `.github/workflows/ci.yml`: lint, test, build libreria, build Storybook su PR e push verso develop/main.
+- `.github/workflows/publish.yml`: pubblicazione su GitHub Packages da tag `v*`, con controllo che il tag corrisponda alla versione.
+- `README.md` della libreria, `LICENSE` (MIT), `CONTRIBUTING.md`, `.gitattributes` (fine riga LF).
+
+- Changesets (scelta utente): `@changesets/cli` 3.0.3 fissato, `.changeset/config.json` (baseBranch develop), workspace `projects/ui` nel `package.json` radice, `release.yml` che apre la PR "Version Packages" su push a develop.
+
+Da fare:
+- Storybook su GitHub Pages: il repository è privato, Pages richiede un piano GitHub che lo permetta.
+- Prima pubblicazione: verificare la licenza di PrimeNG (MIT) per i consumatori, poi tag `v0.1.0`.
+
 Decisione utente: `ui-confirm-dialog` composito = conferma con motivo.
 Design (mio, da rivedere):
 - `ConfirmReasonService.ask({ message, header?, acceptLabel?, rejectLabel?, danger?, reasonLabel?, reasonRequired? })` → `Promise<{ confirmed: boolean; reason?: string }>`. Usa `DialogService` (lotto A) per aprire il componente.
