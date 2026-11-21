@@ -1,0 +1,11 @@
+<div class="ui-app-shell__header">
+  <ng-content select="[uiShellHeader]" />
+</div>
+@if (showSidebar()) {
+  <aside class="ui-app-shell__sidebar">
+    <ng-content select="[uiShellSidebar]" />
+  </aside>
+}
+<main class="ui-app-shell__content">
+  <ng-content />
+</main>

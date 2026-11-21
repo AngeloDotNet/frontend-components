@@ -1,0 +1,24 @@
+:host {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+:host(.ui-app-shell--no-sidebar) {
+  grid-template-columns: 1fr;
+}
+
+.ui-app-shell__header {
+  grid-column: 1 / -1;
+}
+
+.ui-app-shell__sidebar {
+  border-right: 1px solid var(--p-content-border-color, #e5e7eb);
+  padding: 1rem;
+}
+
+.ui-app-shell__content {
+  padding: 1.5rem;
+  min-width: 0;
+}

@@ -1,0 +1,15 @@
+<ui-form-field [label]="label()" [hint]="hint()" [error]="errorText()" [labelFor]="inputId()">
+  <input
+    pInputText
+    [id]="inputId()"
+    [type]="type()"
+    [attr.autocomplete]="autocomplete() ?? null"
+    [placeholder]="placeholder() ?? ''"
+    [value]="value() ?? ''"
+    [disabled]="disabled()"
+    [invalid]="!!errorText()"
+    [pSize]="primeSize()"
+    (input)="emitChange($any($event.target).value)"
+    (blur)="markTouched()"
+  />
+</ui-form-field>

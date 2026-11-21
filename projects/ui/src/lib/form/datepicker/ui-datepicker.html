@@ -1,0 +1,19 @@
+<ui-form-field [label]="label()" [hint]="hint()" [error]="errorText()" [labelFor]="inputId()">
+  <p-datepicker
+    [inputId]="inputId()"
+    [ngModel]="value()"
+    (ngModelChange)="emitChange($event)"
+    [selectionMode]="selectionMode()"
+    [dateFormat]="dateFormat()"
+    [showIcon]="showIcon()"
+    [showClear]="showClear()"
+    [showTime]="showTime()"
+    [minDate]="minDate() ?? null"
+    [maxDate]="maxDate() ?? null"
+    [placeholder]="placeholder() ?? ''"
+    [disabled]="disabled()"
+    [invalid]="!!errorText()"
+    [size]="primeSize()"
+    (onBlur)="markTouched()"
+  />
+</ui-form-field>

@@ -1,0 +1,68 @@
+@if (exportable()) {
+  <div class="ui-table__toolbar">
+    <ui-button label="Esporta CSV" variant="secondary" size="sm" (pressed)="exportCsv()" />
+  </div>
+}
+<p-table
+  #dt
+  [value]="rowsData()"
+  [columns]="columns()"
+  [paginator]="paginator()"
+  [rows]="rows()"
+  [rowsPerPageOptions]="rowsPerPageOptions()"
+  [totalRecords]="totalCount()"
+  [lazy]="lazy()"
+  [loading]="loading()"
+  [selectionMode]="selectionMode()"
+  [selection]="selection()"
+  (selectionChange)="selection.set($event)"
+  [globalFilterFields]="globalFilterFields()"
+  [dataKey]="dataKey()"
+  [stripedRows]="stripedRows()"
+  [showGridlines]="showGridlines()"
+  [size]="primeSize()"
+  (onLazyLoad)="onLazy($event)"
+>
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      @if (selectionMode() === 'multiple') {
+        <th class="ui-table__select"><p-tableHeaderCheckbox /></th>
+      }
+      @for (col of columns; track col.id) {
+        <th [style.width]="col.width ?? null" [class]="alignClass(col)">
+          @if (col.sortable && col.field) {
+            <span [pSortableColumn]="col.field">
+              {{ col.header }}
+              <p-sortIcon [field]="col.field" />
+            </span>
+          } @else {
+            {{ col.header }}
+          }
+        </th>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-row let-columns="columns">
+    <tr [pSelectableRow]="row">
+      @if (selectionMode() === 'multiple') {
+        <td class="ui-table__select"><p-tableCheckbox [value]="row" /></td>
+      }
+      @for (col of columns; track col.id) {
+        <td [class]="alignClass(col)">
+          @if (templateById().get(col.id); as tpl) {
+            <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: row }" />
+          } @else {
+            {{ display(col, row) }}
+          }
+        </td>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage" let-columns>
+    <tr>
+      <td [attr.colspan]="columns.length + (selectionMode() === 'multiple' ? 1 : 0)">{{ emptyMessage() }}</td>
+    </tr>
+  </ng-template>
+</p-table>

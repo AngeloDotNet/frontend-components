@@ -1,0 +1,19 @@
+<ui-form-field [label]="label()" [hint]="hint()" [error]="errorText()" [labelFor]="inputId()">
+  <p-multiselect
+    [inputId]="inputId()"
+    [options]="options()"
+    optionLabel="label"
+    optionValue="value"
+    [ngModel]="value()"
+    (ngModelChange)="emitChange($event)"
+    [placeholder]="placeholder() ?? ''"
+    [filter]="filter()"
+    [display]="display()"
+    [maxSelectedLabels]="maxSelectedLabels()"
+    [showClear]="showClear()"
+    [disabled]="disabled()"
+    [invalid]="!!errorText()"
+    [size]="primeSize()"
+    (onBlur)="markTouched()"
+  />
+</ui-form-field>

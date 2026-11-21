@@ -1,0 +1,11 @@
+.ui-radio-group__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ui-radio-group__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

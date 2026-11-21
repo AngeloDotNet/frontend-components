@@ -1,0 +1,11 @@
+<p-drawer
+  [header]="header()"
+  [visible]="visible()"
+  (visibleChange)="visible.set($event)"
+  [position]="position()"
+  [modal]="modal()"
+  [closeOnEscape]="closeOnEscape()"
+  [showCloseIcon]="showCloseIcon()"
+>
+  <ng-content />
+</p-drawer>

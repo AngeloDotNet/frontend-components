@@ -1,0 +1,15 @@
+<ui-form-field [hint]="hint()" [error]="errorText()">
+  <div class="ui-toggle-switch__row">
+    <p-toggleswitch
+      [inputId]="inputId()"
+      [ngModel]="value()"
+      (ngModelChange)="emitChange($event)"
+      [disabled]="disabled()"
+      [size]="primeSize()"
+      (onBlur)="markTouched()"
+    />
+    @if (label()) {
+      <label class="ui-toggle-switch__label" [attr.for]="inputId()">{{ label() }}</label>
+    }
+  </div>
+</ui-form-field>

@@ -1,0 +1,16 @@
+<ui-form-field [label]="label()" [hint]="hint()" [error]="errorText()">
+  <p-fileupload
+    mode="advanced"
+    [customUpload]="true"
+    [auto]="false"
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [maxFileSize]="maxFileSize()"
+    [fileLimit]="fileLimit()"
+    [chooseLabel]="chooseLabel()"
+    [disabled]="disabled()"
+    (onSelect)="selectFiles($event.currentFiles)"
+    (onClear)="selectFiles([])"
+    (onRemove)="removeFile($event.file)"
+  />
+</ui-form-field>

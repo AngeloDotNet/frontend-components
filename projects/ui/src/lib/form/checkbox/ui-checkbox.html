@@ -1,0 +1,16 @@
+<ui-form-field [hint]="hint()" [error]="errorText()">
+  <div class="ui-checkbox__row">
+    <p-checkbox
+      [inputId]="inputId()"
+      [binary]="true"
+      [ngModel]="value()"
+      (ngModelChange)="emitChange($event)"
+      [disabled]="disabled()"
+      [invalid]="!!errorText()"
+      (onBlur)="markTouched()"
+    />
+    @if (label()) {
+      <label class="ui-checkbox__label" [attr.for]="inputId()">{{ label() }}</label>
+    }
+  </div>
+</ui-form-field>

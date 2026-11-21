@@ -1,0 +1,7 @@
+<p class="ui-confirm-reason__message">{{ message() }}</p>
+<ui-form-builder [fields]="fields()" (submitted)="accept($event)">
+  <div class="ui-confirm-reason__actions">
+    <ui-button type="button" variant="secondary" [label]="rejectLabel()" (pressed)="cancel()" />
+    <ui-button type="submit" [variant]="danger() ? 'danger' : 'primary'" [label]="acceptLabel()" />
+  </div>
+</ui-form-builder>

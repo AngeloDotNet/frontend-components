@@ -1,0 +1,11 @@
+<p-tree
+  [value]="value()"
+  [selectionMode]="selectionMode()"
+  [selection]="selection()"
+  (selectionChange)="selection.set($event)"
+  [filter]="filter()"
+  [loading]="loading()"
+  (onNodeSelect)="nodeSelect.emit($event.node)"
+  (onNodeExpand)="nodeExpand.emit($event.node)"
+  (onNodeCollapse)="nodeCollapse.emit($event.node)"
+/>

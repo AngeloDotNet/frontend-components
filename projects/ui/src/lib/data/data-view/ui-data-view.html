@@ -1,0 +1,32 @@
+<p-dataview
+  [value]="value()"
+  [layout]="layout()"
+  [paginator]="paginator()"
+  [rows]="rows()"
+  [totalRecords]="totalRecords() ?? value().length"
+  [lazy]="lazy()"
+  [loading]="loading()"
+  [emptyMessage]="emptyMessage()"
+  (onLazyLoad)="onLazy($event)"
+>
+  <!-- PrimeNG passa a questi template l'intera pagina come array ($implicit): si itera qui. -->
+  <ng-template #list let-items>
+    @for (item of items; track $index) {
+      @if (itemTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl.template" [ngTemplateOutletContext]="{ $implicit: item }" />
+      } @else {
+        <div class="ui-data-view__item">{{ labelOf(item) }}</div>
+      }
+    }
+  </ng-template>
+
+  <ng-template #grid let-items>
+    @for (item of items; track $index) {
+      @if (itemTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl.template" [ngTemplateOutletContext]="{ $implicit: item }" />
+      } @else {
+        <div class="ui-data-view__item">{{ labelOf(item) }}</div>
+      }
+    }
+  </ng-template>
+</p-dataview>

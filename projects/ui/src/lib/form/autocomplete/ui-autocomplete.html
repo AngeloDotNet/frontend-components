@@ -1,0 +1,18 @@
+<ui-form-field [label]="label()" [hint]="hint()" [error]="errorText()" [labelFor]="inputId()">
+  <p-autocomplete
+    [inputId]="inputId()"
+    [suggestions]="suggestions()"
+    [optionLabel]="optionLabel()"
+    [ngModel]="value()"
+    (ngModelChange)="emitChange($event)"
+    (completeMethod)="queryChange.emit($event.query)"
+    [placeholder]="placeholder() ?? ''"
+    [minQueryLength]="minQueryLength()"
+    [forceSelection]="forceSelection()"
+    [dropdown]="dropdown()"
+    [disabled]="disabled()"
+    [invalid]="!!errorText()"
+    [size]="primeSize()"
+    (onBlur)="markTouched()"
+  />
+</ui-form-field>

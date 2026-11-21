@@ -1,0 +1,85 @@
+<form class="ui-form-builder" [formGroup]="form()" (ngSubmit)="submit()" novalidate>
+  @for (field of fields(); track field.key) {
+    @switch (field.type) {
+      @case ('text') {
+        <ui-input-text
+          [formControlName]="field.key"
+          [label]="field.label"
+          [hint]="field.hint"
+          [type]="field.inputType ?? 'text'"
+          [placeholder]="field.placeholder ?? ''"
+          [autocomplete]="field.autocomplete"
+        />
+      }
+      @case ('textarea') {
+        <ui-textarea
+          [formControlName]="field.key"
+          [label]="field.label"
+          [hint]="field.hint"
+          [placeholder]="field.placeholder ?? ''"
+          [rows]="field.rows ?? 3"
+        />
+      }
+      @case ('number') {
+        <ui-input-number
+          [formControlName]="field.key"
+          [label]="field.label"
+          [hint]="field.hint"
+          [min]="field.min"
+          [max]="field.max"
+          [step]="field.step"
+          [placeholder]="field.placeholder ?? ''"
+        />
+      }
+      @case ('password') {
+        <ui-password
+          [formControlName]="field.key"
+          [label]="field.label"
+          [hint]="field.hint"
+          [placeholder]="field.placeholder ?? ''"
+          [showStrength]="field.showStrength ?? false"
+        />
+      }
+      @case ('checkbox') {
+        <ui-checkbox [formControlName]="field.key" [label]="field.label" [hint]="field.hint" />
+      }
+      @case ('toggle') {
+        <ui-toggle-switch [formControlName]="field.key" [label]="field.label" [hint]="field.hint" />
+      }
+      @case ('select') {
+        <ui-select
+          [formControlName]="field.key"
+          [label]="field.label"
+          [hint]="field.hint"
+          [options]="field.options"
+          [placeholder]="field.placeholder ?? ''"
+          [showClear]="field.showClear ?? false"
+        />
+      }
+      @case ('radio') {
+        <ui-radio-group [formControlName]="field.key" [label]="field.label" [hint]="field.hint" [options]="field.options" />
+      }
+      @case ('multiselect') {
+        <ui-multi-select
+          [formControlName]="field.key"
+          [label]="field.label"
+          [hint]="field.hint"
+          [options]="field.options"
+          [placeholder]="field.placeholder ?? ''"
+        />
+      }
+      @case ('datepicker') {
+        <ui-datepicker
+          [formControlName]="field.key"
+          [label]="field.label"
+          [hint]="field.hint"
+          [dateFormat]="field.dateFormat ?? 'dd/mm/yy'"
+          [minDate]="field.minDate"
+          [maxDate]="field.maxDate"
+          [placeholder]="field.placeholder ?? ''"
+        />
+      }
+    }
+  }
+  <ng-content />
+</form>

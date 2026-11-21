@@ -1,0 +1,18 @@
+<p-stepper [value]="value()" (valueChange)="value.set($event)" [linear]="linear()">
+  <p-step-list>
+    @for (step of steps(); track step.value) {
+      <p-step [value]="step.value" [disabled]="!!step.disabled">{{ step.label }}</p-step>
+    }
+  </p-step-list>
+  <p-step-panels>
+    @for (step of steps(); track step.value) {
+      <p-step-panel [value]="step.value">
+        <ng-template pTemplate="content">
+          @if (templateByStep().get(step.value); as tpl) {
+            <ng-container [ngTemplateOutlet]="tpl" />
+          }
+        </ng-template>
+      </p-step-panel>
+    }
+  </p-step-panels>
+</p-stepper>

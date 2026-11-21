@@ -1,0 +1,13 @@
+<p-button
+  [type]="type()"
+  [label]="label()"
+  [icon]="icon()"
+  [iconPos]="iconPos()"
+  [severity]="severity()"
+  [variant]="primeVariant()"
+  [size]="primeSize()"
+  [loading]="loading()"
+  [disabled]="disabled()"
+  [fluid]="fluid()"
+  (onClick)="pressed.emit($event)"
+/>

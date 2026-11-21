@@ -1,0 +1,17 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ui-form-field__label {
+  font-weight: 600;
+}
+
+.ui-form-field__hint {
+  color: var(--p-text-muted-color, #6b7280);
+}
+
+.ui-form-field__error {
+  color: var(--p-red-500, #ef4444);
+}

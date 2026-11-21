@@ -1,0 +1,19 @@
+<ui-form-field [label]="label()" [hint]="hint()" [error]="errorText()">
+  <div class="ui-radio-group__items" role="radiogroup">
+    @for (option of options(); track option.label; let i = $index) {
+      <div class="ui-radio-group__item">
+        <p-radiobutton
+          [name]="inputId()"
+          [inputId]="inputId() + '-' + i"
+          [value]="option.value"
+          [ngModel]="value()"
+          (ngModelChange)="emitChange($event)"
+          [disabled]="disabled() || !!option.disabled"
+          [invalid]="!!errorText()"
+          (onBlur)="markTouched()"
+        />
+        <label [attr.for]="inputId() + '-' + i">{{ option.label }}</label>
+      </div>
+    }
+  </div>
+</ui-form-field>

@@ -1,0 +1,5 @@
+.ui-form-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

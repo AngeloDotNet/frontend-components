@@ -1,0 +1,21 @@
+<p-tabs [value]="value()" (valueChange)="value.set($event)" [scrollable]="scrollable()">
+  <p-tablist>
+    @for (tab of tabs(); track tab.value) {
+      <p-tab [value]="tab.value" [disabled]="!!tab.disabled">
+        @if (tab.icon) {
+          <i [class]="tab.icon" aria-hidden="true"></i>
+        }
+        {{ tab.label }}
+      </p-tab>
+    }
+  </p-tablist>
+  <p-tabpanels>
+    @for (tab of tabs(); track tab.value) {
+      <p-tabpanel [value]="tab.value">
+        @if (templateById().get(tab.value); as tpl) {
+          <ng-container [ngTemplateOutlet]="tpl" />
+        }
+      </p-tabpanel>
+    }
+  </p-tabpanels>
+</p-tabs>

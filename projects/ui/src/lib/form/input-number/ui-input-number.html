@@ -1,0 +1,18 @@
+<ui-form-field [label]="label()" [hint]="hint()" [error]="errorText()" [labelFor]="inputId()">
+  <p-inputnumber
+    [inputId]="inputId()"
+    [ngModel]="value()"
+    (ngModelChange)="emitChange($event)"
+    [min]="min()"
+    [max]="max()"
+    [step]="step()"
+    [showButtons]="showButtons()"
+    [prefix]="prefix()"
+    [suffix]="suffix()"
+    [placeholder]="placeholder() ?? ''"
+    [disabled]="disabled()"
+    [invalid]="!!errorText()"
+    [size]="primeSize()"
+    (onBlur)="markTouched()"
+  />
+</ui-form-field>

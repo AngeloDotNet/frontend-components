@@ -1,0 +1,13 @@
+<p-dialog
+  [header]="header()"
+  [visible]="visible()"
+  (visibleChange)="visible.set($event)"
+  [modal]="modal()"
+  [closable]="closable()"
+  [closeOnEscape]="closeOnEscape()"
+  [dismissableMask]="dismissableMask()"
+  [draggable]="draggable()"
+  [style]="{ width: width() }"
+>
+  <ng-content />
+</p-dialog>
