@@ -1,0 +1,40 @@
+name: Release
+
+# Su push a develop: se ci sono changeset, apre o aggiorna la PR "Version Packages".
+# La pubblicazione NON avviene qui: si fa con il tag v* (vedi publish.yml).
+
+on:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Apri o aggiorna la PR di versione
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installa dipendenze
+        run: npm ci
+
+      - name: Changesets
+        uses: changesets/action@v1
+        with:
+          version: npm run version-packages
+          title: 'chore(release): versione pacchetti'
+          commit: 'chore(release): versione pacchetti'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

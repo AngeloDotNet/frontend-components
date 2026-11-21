@@ -27,6 +27,10 @@ La CI esegue gli stessi controlli su ogni pull request verso `develop` e `main`.
 - Ogni componente ha `.spec.ts` e `.stories.ts`, ed è esportato da `projects/ui/src/public-api.ts`.
 - L'app consumatrice non deve importare PrimeNG: si espongono wrapper della libreria.
 
+## Changeset
+
+Ogni modifica che cambia la libreria va registrata con `npm run changeset` (tipo di versione e riga per il changelog). Il file va committato nella stessa pull request. Dettagli in `.changeset/README.md`.
+
 ## Pubblicazione
 
-Solo dal workflow `publish.yml`, quando si pusha un tag `v*`. Il tag deve corrispondere alla versione in `projects/ui/package.json`.
+Solo dal workflow `publish.yml`, quando si pusha un tag `v*`. Il tag deve corrispondere alla versione in `projects/ui/package.json`. Le versioni le alza la PR "Version Packages" aperta da `release.yml`.
