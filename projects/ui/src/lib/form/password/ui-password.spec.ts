@@ -43,4 +43,13 @@ describe('UiPassword', () => {
     await settle(fixture);
     expect(host.ctrl.value).toBe('abc12345');
   });
+
+  it('occupa tutta la larghezza, anche se invalido o disabilitato', async () => {
+    const root = (): HTMLElement => fixture.nativeElement.querySelector('p-password');
+    // La larghezza dell'input la dà il CSS di PrimeNG a partire da questa classe.
+    host.ctrl.markAsTouched();
+    host.ctrl.disable();
+    await settle(fixture);
+    expect(root().classList).toContain('p-password-fluid');
+  });
 });

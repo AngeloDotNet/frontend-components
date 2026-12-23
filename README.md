@@ -18,10 +18,10 @@ Il pacchetto è pubblicato su GitHub Packages. Nel progetto consumatore, crea un
 Poi installa la libreria e le sue peer dependency:
 
 ```bash
-npm install @angelodotnet/ui primeng @primeuix/themes @angular/cdk
+npm install @angelodotnet/ui@0.1.0 primeng @primeuix/themes @angular/cdk
 ```
 
-Serve un token con permesso `read:packages` per l'installazione.
+Serve un token con permesso `read:packages` per l'installazione. La versione corrente è `0.1.0`: le versioni successive sono elencate nelle release del repository.
 
 ## Uso
 
@@ -73,14 +73,26 @@ export class ExampleComponent {
 | Layout | `ui-card`, `ui-page-header`, `ui-app-shell` |
 | Composti | `ui-form-builder` (da schema tipizzato), `ui-search-bar`, `ui-empty-state`, `ConfirmReasonService` |
 
+`ui-search-bar` è un campo di tipo `search` con la lente; l'icona è inclusa in PrimeNG e non richiede `primeicons`.
+
 Ogni componente ha la sua documentazione e le sue story in Storybook.
+
+### Larghezza della barra laterale
+
+`ui-app-shell` ha una barra laterale larga `16rem`. Per cambiarla, imposta la variabile CSS nel tuo foglio di stile, anche dentro una media query:
+
+```css
+ui-app-shell {
+  --ui-app-shell-sidebar-width: 20rem;
+}
+```
 
 ## Sviluppo
 
 Requisiti: Node 24 e npm.
 
 ```bash
-npm ci
+npm ci --ignore-scripts
 npm run storybook        # documentazione su http://localhost:6006
 npx ng test ui --watch=false
 npx ng lint ui
@@ -88,7 +100,7 @@ npx ng build ui          # output in dist/ui
 npm run build-storybook  # output in storybook-static
 ```
 
-Il workspace contiene solo la libreria (`projects/ui`) e la sua configurazione Storybook. Non c'è un'app di esempio.
+Il workspace contiene solo la libreria (`projects/ui`) e la sua configurazione Storybook. Non c'è un'app di esempio. Le story usano il font sans-serif di sistema; la libreria non imposta un font ed eredita quello dell'app consumatrice.
 
 ## Versioni e pubblicazione
 

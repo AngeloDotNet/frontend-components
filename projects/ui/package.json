@@ -1,6 +1,6 @@
 {
   "name": "@angelodotnet/ui",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Componenti Angular astratti e riutilizzabili costruiti su PrimeNG",
   "license": "MIT",
   "repository": {

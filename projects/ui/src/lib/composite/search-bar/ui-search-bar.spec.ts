@@ -39,6 +39,21 @@ describe('UiSearchBar', () => {
     expect(input().placeholder).toBe('Cerca clienti');
   });
 
+  it('è un campo di tipo search con la lente decorativa', () => {
+    expect(input().type).toBe('search');
+    const icon = fixture.nativeElement.querySelector('p-inputicon');
+    expect(icon?.querySelector('svg')).not.toBeNull();
+    expect(icon?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('emette una ricerca vuota quando il campo viene svuotato dal pulsante nativo', () => {
+    type('rossi');
+    vi.advanceTimersByTime(300);
+    type('');
+    vi.advanceTimersByTime(300);
+    expect(fixture.componentInstance.queries).toEqual(['rossi', '']);
+  });
+
   it('emette queryChange solo dopo 300 ms dall ultima digitazione', async () => {
     type('ro');
     vi.advanceTimersByTime(200);
