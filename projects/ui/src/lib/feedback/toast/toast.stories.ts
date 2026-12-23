@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { NotificationService } from './notification.service';
 import { UiToaster } from './ui-toaster';
 
-/** Componente di demo: monta il toaster e invia notifiche con i bottoni. */
+/** Componente di demo: monta il toaster e invia e rimuove notifiche con i bottoni. */
 @Component({
   selector: 'ui-toast-demo',
   imports: [UiToaster],
@@ -11,6 +11,7 @@ import { UiToaster } from './ui-toaster';
     <ui-toaster />
     <button type="button" (click)="ok()">Successo</button>
     <button type="button" (click)="ko()">Errore</button>
+    <button type="button" (click)="clear()">Rimuovi tutte</button>
   `
 })
 class UiToastDemo {
@@ -22,6 +23,10 @@ class UiToastDemo {
 
   ko(): void {
     this.notifications.error('Errore di rete', 'Riprova tra qualche secondo');
+  }
+
+  clear(): void {
+    this.notifications.clear();
   }
 }
 
