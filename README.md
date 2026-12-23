@@ -75,6 +75,16 @@ export class ExampleComponent {
 
 Ogni componente ha la sua documentazione e le sue story in Storybook.
 
+### Larghezza della barra laterale
+
+`ui-app-shell` ha una barra laterale larga `16rem`. Per cambiarla, imposta la variabile CSS nel tuo foglio di stile, anche dentro una media query:
+
+```css
+ui-app-shell {
+  --ui-app-shell-sidebar-width: 20rem;
+}
+```
+
 ## Sviluppo
 
 Requisiti: Node 24 e npm.

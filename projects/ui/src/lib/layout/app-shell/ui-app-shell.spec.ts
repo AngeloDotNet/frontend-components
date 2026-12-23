@@ -35,6 +35,12 @@ describe('UiAppShell', () => {
     expect(el.querySelector('.ui-app-shell__content .p-contenuto')).not.toBeNull();
   });
 
+  it('la larghezza della sidebar viene da una variabile CSS, con default 16rem', () => {
+    // jsdom non calcola la griglia: si controlla il CSS inserito dal componente.
+    const css = Array.from(document.querySelectorAll('style'), (s) => s.textContent).join('');
+    expect(css).toMatch(/var\(--ui-app-shell-sidebar-width,\s*16rem\)/);
+  });
+
   it('nasconde la barra laterale con showSidebar false', async () => {
     host.sidebar.set(false);
     await settle(fixture);

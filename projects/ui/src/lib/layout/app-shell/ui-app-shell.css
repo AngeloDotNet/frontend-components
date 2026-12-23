@@ -1,6 +1,6 @@
 :host {
   display: grid;
-  grid-template-columns: 16rem 1fr;
+  grid-template-columns: var(--ui-app-shell-sidebar-width, 16rem) 1fr;
   grid-template-rows: auto 1fr;
   min-height: 100vh;
 }
