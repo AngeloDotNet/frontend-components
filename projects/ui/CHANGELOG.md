@@ -1,5 +1,11 @@
 # @angelodotnet/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- d417029: `ui-search-bar` mostra la lente ed è un campo di tipo `search`. `UiInputTextType` include `search`.
+
 ## 0.2.0
 
 ### Minor Changes
