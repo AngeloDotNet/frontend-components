@@ -126,6 +126,7 @@ Con la sincronizzazione attiva per il progetto (`"sincronizzazione": true` nella
 - **PrimeNG 21 al posto di Angular Material:** la libreria è costruita su PrimeNG. Mai PrimeNG 22; `primeicons` non oltre la 7, `@primeuix/themes` non oltre la 2. Da riesaminare prima di giugno 2027 (fine supporto di Angular 21).
 - **File dei componenti senza suffisso `.component`:** il progetto è già coerente e la rinomina non cambia il comportamento.
 - **Changelog solo da Changesets:** a ogni passo che modifica la libreria si aggiunge un changeset (`npm run changeset`); nessun `CHANGELOG.md` scritto a mano.
+- **Template inline nei file `*.spec.ts` e nelle story dimostrative:** sono componenti host di prova o di demo, non codice della libreria; il relativo avviso dell'hook (`frontend.md` §2) è accettato.
 <!-- GitHub CLI: riga fissa letta dal hook guard-commands (git-flusso.md, «Integrazione GitHub»). Si scrive con la risposta dell'utente alla domanda unica per progetto, aggiungendo la data tra parentesi. Push e tag non la richiedono. -->
 - **GitHub CLI (gh) installata:** sì (2026-12-23)
 - **GitHub Project del repository:** sì (2026-12-23)
