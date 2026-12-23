@@ -1,4 +1,15 @@
 <ui-form-field [label]="label()" [hint]="hint()" [error]="errorText()" [labelFor]="inputId()">
+  @if (searchIcon()) {
+    <p-iconfield iconPosition="left">
+      <p-inputicon aria-hidden="true"><svg data-p-icon="search"></svg></p-inputicon>
+      <ng-container [ngTemplateOutlet]="field" />
+    </p-iconfield>
+  } @else {
+    <ng-container [ngTemplateOutlet]="field" />
+  }
+</ui-form-field>
+
+<ng-template #field>
   <input
     pInputText
     [id]="inputId()"
@@ -9,7 +20,8 @@
     [disabled]="disabled()"
     [invalid]="!!errorText()"
     [pSize]="primeSize()"
+    [fluid]="searchIcon()"
     (input)="emitChange($any($event.target).value)"
     (blur)="markTouched()"
   />
-</ui-form-field>
+</ng-template>

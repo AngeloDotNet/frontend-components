@@ -73,6 +73,8 @@ export class ExampleComponent {
 | Layout | `ui-card`, `ui-page-header`, `ui-app-shell` |
 | Composti | `ui-form-builder` (da schema tipizzato), `ui-search-bar`, `ui-empty-state`, `ConfirmReasonService` |
 
+`ui-search-bar` è un campo di tipo `search` con la lente; l'icona è inclusa in PrimeNG e non richiede `primeicons`.
+
 Ogni componente ha la sua documentazione e le sue story in Storybook.
 
 ### Larghezza della barra laterale
