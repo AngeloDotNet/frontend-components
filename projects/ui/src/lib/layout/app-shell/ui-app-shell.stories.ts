@@ -24,3 +24,17 @@ export const Default: Story = {
     `
   })
 };
+
+/** Larghezza della barra laterale impostata dall'app con la variabile CSS. */
+export const WideSidebar: Story = {
+  render: (args) => ({
+    props: { ...args },
+    template: `
+      <ui-app-shell [showSidebar]="showSidebar" style="--ui-app-shell-sidebar-width: 22rem">
+        <div uiShellHeader style="padding:1rem;border-bottom:1px solid #e5e7eb">Testata applicazione</div>
+        <nav uiShellSidebar><p>Dashboard</p><p>Clienti</p><p>Ordini</p></nav>
+        <p>Contenuto della pagina.</p>
+      </ui-app-shell>
+    `
+  })
+};
