@@ -13,6 +13,12 @@ import { UiPageHeader } from './ui-page-header';
 })
 class HostComponent {}
 
+@Component({
+  imports: [UiPageHeader],
+  template: `<ui-page-header title="Solo titolo" />`
+})
+class NoSubtitleHostComponent {}
+
 describe('UiPageHeader', () => {
   let fixture: ComponentFixture<HostComponent>;
 
@@ -31,14 +37,13 @@ describe('UiPageHeader', () => {
   it('proietta le azioni nell area dedicata', () => {
     expect(fixture.nativeElement.querySelector('.ui-page-header__actions .azione')).not.toBeNull();
   });
+});
 
+describe('UiPageHeader senza sottotitolo', () => {
   it('non mostra il sottotitolo se assente', async () => {
-    @Component({ imports: [UiPageHeader], template: `<ui-page-header title="Solo titolo" />` })
-    class NoSubHost {}
-    TestBed.resetTestingModule();
-    TestBed.configureTestingModule({ imports: [NoSubHost] });
-    const f = TestBed.createComponent(NoSubHost);
-    await settle(f);
-    expect(f.nativeElement.querySelector('.ui-page-header__subtitle')).toBeNull();
+    TestBed.configureTestingModule({ imports: [NoSubtitleHostComponent] });
+    const fixture = TestBed.createComponent(NoSubtitleHostComponent);
+    await settle(fixture);
+    expect(fixture.nativeElement.querySelector('.ui-page-header__subtitle')).toBeNull();
   });
 });
