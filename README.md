@@ -18,10 +18,10 @@ Il pacchetto è pubblicato su GitHub Packages. Nel progetto consumatore, crea un
 Poi installa la libreria e le sue peer dependency:
 
 ```bash
-npm install @angelodotnet/ui@0.1.0 primeng @primeuix/themes @angular/cdk
+npm install @angelodotnet/ui@0.3.0 primeng @primeuix/themes @angular/cdk
 ```
 
-Serve un token con permesso `read:packages` per l'installazione. La versione corrente è `0.1.0`: le versioni successive sono elencate nelle release del repository.
+Serve un token con permesso `read:packages` per l'installazione. La versione corrente è `0.3.0`: le versioni rilasciate sono elencate nelle release del repository.
 
 ## Uso
 
