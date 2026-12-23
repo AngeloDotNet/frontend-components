@@ -45,3 +45,14 @@ Thumbs.db
 
 *storybook.log
 storybook-static
+
+# Claude Code: file locali
+.claude/settings.local.json
+.claude/piano-locale.md
+CLAUDE.local.md
+*.bak
+
+# Segreti
+.env
+.env.*
+!.env.example
