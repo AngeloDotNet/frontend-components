@@ -1,5 +1,11 @@
 # @angelodotnet/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- acd000d: `ui-app-shell`: la larghezza della barra laterale è configurabile con la variabile CSS `--ui-app-shell-sidebar-width` (default `16rem`).
+
 ## 0.1.1
 
 ### Patch Changes
