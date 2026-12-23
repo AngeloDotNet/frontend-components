@@ -29,8 +29,7 @@ jobs:
 
       # Informativo: non blocca finché restano vulnerabilità senza correzione nelle dipendenze di sviluppo
       - name: Audit di tutte le dipendenze
-        run: npm audit --audit-level=high
-        continue-on-error: true
+        run: npm audit --audit-level=high || echo "::warning title=Audit npm::L'audit completo segnala vulnerabilità high o critiche, oppure non è riuscito; vedi il log di questo passo"
 
       - name: Lint della libreria
         run: npx ng lint ui
