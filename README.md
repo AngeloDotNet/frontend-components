@@ -88,7 +88,7 @@ npx ng build ui          # output in dist/ui
 npm run build-storybook  # output in storybook-static
 ```
 
-Il workspace contiene solo la libreria (`projects/ui`) e la sua configurazione Storybook. Non c'è un'app di esempio.
+Il workspace contiene solo la libreria (`projects/ui`) e la sua configurazione Storybook. Non c'è un'app di esempio. Le story usano il font sans-serif di sistema; la libreria non imposta un font ed eredita quello dell'app consumatrice.
 
 ## Versioni e pubblicazione
 
