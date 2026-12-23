@@ -80,7 +80,7 @@ Ogni componente ha la sua documentazione e le sue story in Storybook.
 Requisiti: Node 24 e npm.
 
 ```bash
-npm ci
+npm ci --ignore-scripts
 npm run storybook        # documentazione su http://localhost:6006
 npx ng test ui --watch=false
 npx ng lint ui

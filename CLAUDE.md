@@ -49,7 +49,7 @@ Con la sincronizzazione attiva per il progetto (`"sincronizzazione": true` nella
 - **Indirizzo pubblico e host ammessi:** non applicabile (tipo)
 - **Utenti del database:** non applicabile (tipo)
 - **Upload di file:** non applicabile (tipo)
-- **Eccezioni a `npm ci --ignore-scripts`:** [nessuna | pacchetto: motivo e script lanciato a parte] (vedi `security-avanzata.md`, «Supply chain»)
+- **Eccezioni a `npm ci --ignore-scripts`:** nessuna (vedi `security-avanzata.md`, «Supply chain»)
 - **Limiti e rate limiting:** non applicabile (tipo)
 - **Allerta sugli eventi di sicurezza:** non applicabile (tipo)
 - **DAST (OWASP ZAP baseline):** non applicabile (tipo)
@@ -98,7 +98,7 @@ Con la sincronizzazione attiva per il progetto (`"sincronizzazione": true` nella
 | Test frontend con copertura | nessuno script definito |
 | Build di produzione frontend | `npx ng build ui` (Storybook: `npm run build-storybook`) |
 | Formattazione frontend | `npx prettier --check .` |
-| Audit pacchetti npm | `npm audit --audit-level=high` |
+| Audit pacchetti npm | `npm audit --omit=dev --audit-level=high` (blocca); `npm audit --audit-level=high` (informativo) |
 | Controllo licenze | `[npx license-checker-rseidelsohn ... | dotnet nuget-license ...]` (licenze ammesse: ..; vedi `security-avanzata.md`, «Supply chain») |
 | Test E2E | nessuno |
 | Generazione client API | non applicabile (tipo) |
@@ -127,6 +127,7 @@ Con la sincronizzazione attiva per il progetto (`"sincronizzazione": true` nella
 - **File dei componenti senza suffisso `.component`:** il progetto è già coerente e la rinomina non cambia il comportamento.
 - **Changelog solo da Changesets:** a ogni passo che modifica la libreria si aggiunge un changeset (`npm run changeset`); nessun `CHANGELOG.md` scritto a mano.
 - **Template inline nei file `*.spec.ts` e nelle story dimostrative:** sono componenti host di prova o di demo, non codice della libreria; il relativo avviso dell'hook (`frontend.md` §2) è accettato.
+- **Audit npm in CI:** blocca solo sulle dipendenze distribuite (`--omit=dev`); l'audit completo è informativo, perché restano vulnerabilità nelle dipendenze di sviluppo senza correzione in Angular 21. Da riesaminare insieme alla deroga su PrimeNG 21.
 <!-- GitHub CLI: riga fissa letta dal hook guard-commands (git-flusso.md, «Integrazione GitHub»). Si scrive con la risposta dell'utente alla domanda unica per progetto, aggiungendo la data tra parentesi. Push e tag non la richiedono. -->
 - **GitHub CLI (gh) installata:** sì (2026-12-23)
 - **GitHub Project del repository:** sì (2026-12-23)
