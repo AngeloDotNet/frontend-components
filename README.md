@@ -102,6 +102,10 @@ npm run build-storybook  # output in storybook-static
 
 Il workspace contiene solo la libreria (`projects/ui`) e la sua configurazione Storybook. Non c'è un'app di esempio. Le story usano il font sans-serif di sistema; la libreria non imposta un font ed eredita quello dell'app consumatrice.
 
+## Aggiornamento delle dipendenze
+
+Dependabot (`.github/dependabot.yml`) apre ogni settimana le pull request verso `develop`, con 7 giorni di attesa sulle versioni nuove. Restano bloccati `primeng` 22, `primeicons` 8, `@primeuix/themes` 3 e le versioni maggiori di Angular e dei pacchetti allineati. Il blocco non vale per le pull request di sicurezza, che Dependabot apre verso `main`: vanno controllate prima del merge.
+
 ## Versioni e pubblicazione
 
 Ogni modifica alla libreria va registrata con un changeset (`npm run changeset`), committato insieme alla pull request. Il workflow `release.yml` su `develop` apre la PR "Version Packages", che alza la versione e scrive il changelog.
