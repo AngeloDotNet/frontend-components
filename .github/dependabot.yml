@@ -1,0 +1,50 @@
+# Dependabot legge questo file dal branch predefinito (main); le PR di versione vanno su develop.
+# I blocchi valgono solo per gli aggiornamenti di versione, non per le PR di sicurezza (verso main).
+# Le versioni bloccate hanno una licenza non libera o sono fuori dalla deroga su PrimeNG 21 (CLAUDE.md).
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      prefix-development: chore
+      include: scope
+    groups:
+      angular:
+        patterns:
+          - '@angular*'
+          - angular-eslint
+          - ng-packagr
+    ignore:
+      - dependency-name: primeng
+        versions: ['>=22.0.0']
+      - dependency-name: primeicons
+        versions: ['>=8.0.0']
+      - dependency-name: '@primeuix/themes'
+        versions: ['>=3.0.0']
+      # Angular e i pacchetti allineati restano alla 21
+      - dependency-name: '@angular*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: angular-eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: ng-packagr
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      include: scope
