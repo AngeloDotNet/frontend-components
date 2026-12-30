@@ -52,7 +52,7 @@
     "angular-eslint": "^21.4.0",
     "eslint": "^10.14.0",
     "eslint-plugin-storybook": "^10.6.8",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.3.0",
     "ng-packagr": "^21.2.7",
     "playwright": "1.66.1",
     "prettier": "^3.10.1",
