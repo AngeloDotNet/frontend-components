@@ -35,8 +35,6 @@ jobs:
       - name: Changesets
         uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          version: npm run version-packages
-          title: 'chore(release): versione pacchetti'
-          commit: 'chore(release): versione pacchetti'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version-script: npm run version-packages
+          pr-title: 'chore(release): versione pacchetti'
+          commit-message: 'chore(release): versione pacchetti'
