@@ -75,7 +75,7 @@ export class ExampleComponent {
 
 `ui-search-bar` è un campo di tipo `search` con la lente; l'icona è inclusa in PrimeNG e non richiede `primeicons`.
 
-Ogni componente ha la sua documentazione e le sue story in Storybook.
+Ogni componente ha la sua documentazione e le sue story in Storybook, pubblicato su [GitHub Pages](https://angelodotnet.github.io/frontend-components/).
 
 ### Larghezza della barra laterale
 
@@ -106,7 +106,9 @@ Il workspace contiene solo la libreria (`projects/ui`) e la sua configurazione S
 
 Ogni modifica alla libreria va registrata con un changeset (`npm run changeset`), committato insieme alla pull request. Il workflow `release.yml` su `develop` apre la PR "Version Packages", che alza la versione e scrive il changelog.
 
-La pubblicazione avviene solo dal workflow `publish.yml`, quando si pusha un tag `X.Y.Z` (senza `v`). Il tag deve corrispondere alla versione in `projects/ui/package.json`.
+La pubblicazione del pacchetto avviene solo dal workflow `publish.yml`, quando si pusha un tag `X.Y.Z` (senza `v`). Il tag deve corrispondere alla versione in `projects/ui/package.json`.
+
+Lo Storybook online viene ripubblicato dal workflow `pages.yml` a ogni push su `main`. In **Settings → Pages** la sorgente deve essere **GitHub Actions**.
 
 ## Licenza
 
