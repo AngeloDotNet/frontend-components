@@ -29,6 +29,9 @@ updates:
       - dependency-name: '@primeuix/themes'
         versions: ['>=3.0.0']
       # Angular e i pacchetti allineati restano alla 21
+      # architect usa la numerazione 0.MMmm: la 22 è 0.22xx e non conta come versione maggiore
+      - dependency-name: '@angular-devkit/architect'
+        versions: ['>=0.2200.0']
       - dependency-name: '@angular*'
         update-types: ['version-update:semver-major']
       - dependency-name: angular-eslint
